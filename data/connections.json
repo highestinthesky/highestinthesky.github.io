@@ -85,6 +85,7 @@
   ],
   "leaveOut": [
     "highestinthesky/highestinthesky.github.io",
+    "highestinthesky/highestinthesky",
     "highestinthesky/hazoc",
     "hawk-2/TalonLMS"
   ],
