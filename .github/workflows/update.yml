@@ -1,0 +1,55 @@
+name: Update the site from GitHub
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-site
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run update
+      - name: Refresh screenshots
+        continue-on-error: true
+        run: |
+          # All of them on Monday mornings, otherwise only sites that don't have one yet.
+          if [ "$(date -u +%u%H)" -lt 106 ]; then npm run shots; else npm run shots -- --missing; fi
+          npm run update
+      # Also checks that no unapproved private repo got in.
+      - run: npm test
+      - name: Save changes
+        run: |
+          git add data
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Update project data'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Publish
+        run: |
+          # Commits made by this job don't publish by themselves.
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '[.commit, .status] | @tsv')
+          read -r commit status <<< "$latest"
+          if [ "$commit" != "$(git rev-parse HEAD)" ] || [ "$status" = "errored" ]; then gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"; fi

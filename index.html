@@ -1,229 +1,162 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-state="intro">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Portfolio</title>
-<meta name="description" content="Projects, pulled live from the GitHub API." />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23132846'/%3E%3Crect x='14' y='9' width='4' height='14' rx='1' fill='%232F6FED'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://api.github.com" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<!-- Fonts enhance the page without holding up rendering or its controls. -->
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&family=Tomorrow:wght@500;700&display=optional" rel="stylesheet" media="print" onload="this.media='all'" />
-<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&family=Tomorrow:wght@500;700&display=optional" rel="stylesheet" /></noscript>
-<link rel="stylesheet" href="tokens.css" />
-<link rel="stylesheet" href="styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Haolun</title>
+<meta name="description" content="Who I am, what I've built, and how it all connects.">
+<meta property="og:title" content="Haolun"><meta property="og:description" content="Who I am, what I've built, and how it all connects."><meta property="og:type" content="website">
+<meta property="og:url" content="https://highestinthesky.github.io/"><meta property="og:image" content="https://highestinthesky.github.io/data/preview.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data/avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="core.css">
+<style>
+/* Bubbles full of commits: soap film over deep teal, one dot per commit. */
+:root { --bg: #0a4550; --ink: #f1fbf8; --display: "Unbounded", system-ui, sans-serif; --body: "Golos Text", system-ui, sans-serif; --r: 1.4rem; --out: cubic-bezier(.2,.7,.2,1);
+  --line: #f1fbf866; --btn: #0f5863; --btn-hover: #176c78; --main: #ffb49c; --main-hover: #ffc8b6; --on-main: #3b1108; --focus: #ffd97a; --panel: #0e5461; --code: #083a44; --tag: transparent; --tag-ink: #f1fbf8;
+  --g-mine: #ffb49c; --g-hawk: #ffd97a; --g-robotics: #7fdcf5; --g-other: #b9efb5; --c0: #ffffff1f; --c1: #ffb49c70; --c2: #ffb49ca8; --c3: #ffb49cd9; --c4: #ffe3d9; --cell: 6px; --title: clamp(1.7rem, 4vw, 2.9rem); --panel-from: scale(.93); }
+.btn { transition: background-color .25s linear, border-color .25s linear; }
+#intro > section { align-items: center; text-align: center; gap: 1.1rem; }
+.hello h1 { font-size: clamp(2.8rem, 8vw, 5.6rem); font-weight: 600; line-height: 1; letter-spacing: -.03em; } .pfp { width: 9rem; height: 9rem; }
+h2 { font-weight: 500; font-size: clamp(1.4rem, 3vw, 2.2rem); line-height: 1.15; letter-spacing: -.02em; }
+.year .cal { width: min(100%, 60rem); } .lately li a { text-align: center; }
+.tag { font-weight: 500; text-shadow: 0 0 2px #0a4550, 0 0 5px #0a4550; }
+/* The text sits in the space the commits leave, straight on the bubble. */
+#panel { inset: 0; background: none; -webkit-mask: linear-gradient(transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent); mask: linear-gradient(transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent); --panel-from: none; transition: opacity .5s var(--soft), visibility 0s; --soft: cubic-bezier(.45,.05,.35,1); }
+html:not(.told) #panel { transition: opacity .4s var(--soft), visibility 0s .4s; }
+.inner { width: min(100%, 52rem); margin: auto; min-height: 100%; align-content: center; padding: 4rem clamp(1.1rem, 4vw, 2.5rem); }
+.inner :is(header > *, .tabs, .panes) { opacity: 0; transform: translateY(14px); transition: opacity .25s linear, transform 0s .4s; }
+.told .inner :is(header > *, .tabs, .panes) { opacity: 1; transform: none; transition: opacity .9s var(--soft) var(--at, 0s), transform 1.1s cubic-bezier(.2,.7,.2,1) var(--at, 0s); }
+.inner header > :nth-child(2) { --at: .08s; } .inner header > :nth-child(3) { --at: .16s; } .inner header > :nth-child(4) { --at: .26s; } .inner header > :nth-child(5) { --at: .36s; } .inner .tabs { --at: .48s; } .inner .panes { --at: .6s; }
+/* Line colors, one per kind of connection. */
+:root { --k-library: #ff7fa8; --k-data: #c3a6ff; --k-files: #a8ee7e; --k-related: #d6e6e6; }
+.k-library { --k: var(--k-library); } .k-data { --k: var(--k-data); } .k-files { --k: var(--k-files); } .k-related { --k: var(--k-related); }
+.near li { border-top: 3px solid var(--k); padding-top: .4rem; }
+/* The dots are drawn in 3D exactly over these cells, which also carry the labels and tooltips. */
+.year .cal rect { fill: var(--c0); } .nogl .year .cal rect.c1 { fill: var(--c1); } .nogl .year .cal rect.c2 { fill: var(--c2); } .nogl .year .cal rect.c3 { fill: var(--c3); } .nogl .year .cal rect.c4 { fill: var(--c4); }
+</style>
 </head>
 <body>
-
-<div class="top-controls">
-  <button class="motion-toggle" id="motion-toggle" type="button" aria-label="Pause visual effects" aria-pressed="true" hidden>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3 12c3-10 6 10 9 0s6 10 9 0" /></svg>
-    <span>Motion on</span>
-  </button>
-  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme"></button>
-  <button class="command-trigger" id="palette-open" type="button" aria-label="Open project command palette">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-    <span>⌘ K</span>
-  </button>
-</div>
-
-<a id="top"></a>
-
-<!-- ============ WORKBENCH — identity + repository topology ============ -->
-<section class="hero">
-  <div class="wrap">
-    <div id="hero-text" class="hero-copy" aria-live="polite">
-      <div class="skel hero-skel-title"></div>
-      <div class="skel hero-skel-line"></div>
-    </div>
-    <figure class="system-map" aria-labelledby="map-caption">
-      <div class="map-head">
-        <span id="map-caption">Project map</span>
-        <span class="map-health"><span></span>live index</span>
-      </div>
-      <div class="topology" id="system-map">
-        <svg class="topology-links" id="topology-links" viewBox="0 0 1000 520" aria-hidden="true"></svg>
-        <div class="topology-core">
-          <span>index()</span>
-          <strong id="topology-total">—</strong>
-        </div>
-        <div class="topology-nodes" id="topology-nodes" aria-label="Interactive project graph"></div>
-        <aside class="system-inspector" id="system-inspector" aria-live="polite">
-          <span class="inspector-kicker">Select a node</span>
-          <strong>Inspect the system</strong>
-        </aside>
-      </div>
-      <div class="api-pulse" id="api-pulse"><span>GET</span> /users/:id/repos <b>pending</b></div>
-    </figure>
-  </div>
-</section>
-
-<!-- ============ RAILS — order/visibility set from config.sections ============ -->
-<div class="rails-wrap" id="rails">
-
-  <section class="section" id="rail-featured" data-rail="featured" style="display:none">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Selected</h2>
-        <span class="count" id="featured-count"></span>
-      </div>
-      <div class="grid" id="featured-grid"></div>
-    </div>
-  </section>
-
-  <section class="section lang-band" id="rail-languages" data-rail="languages" style="display:none">
-    <div class="wrap">
-      <h2 class="visually-hidden">Filter by language</h2>
-      <span class="visually-hidden" id="lang-count"></span>
-      <div class="lang-chips" id="lang-chips"></div>
-    </div>
-  </section>
-
-  <section class="section" id="rail-all" data-rail="all">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Index</h2>
-        <span class="count" id="all-count"></span>
-      </div>
-      <div class="controls">
-        <label class="field search-field">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="text" id="search" placeholder="Filter by name, language, topic…" autocomplete="off" />
-        </label>
-        <select class="field" id="lang-filter"><option value="">All languages</option></select>
-        <select class="field" id="sort">
-          <option value="updated">Recently updated</option>
-          <option value="stars">Most stars</option>
-          <option value="created">Newest</option>
-          <option value="name">Name (A–Z)</option>
-        </select>
-        <label class="field check-field"><input type="checkbox" id="show-forks" /> Show forks</label>
-      </div>
-      <div class="grid" id="repo-grid">
-        <div class="skel" style="aspect-ratio:5/3"></div><div class="skel" style="aspect-ratio:5/3"></div><div class="skel" style="aspect-ratio:5/3"></div>
-      </div>
-    </div>
-  </section>
-
-</div>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <span class="fmark" id="footer-name">Portfolio</span>
-    <span class="fright" aria-label="Portfolio links">
-      <a id="footer-gh" href="#" target="_blank" rel="noopener">Profile</a>
-      <a id="footer-src" href="#" target="_blank" rel="noopener">Source</a>
-    </span>
-  </div>
-</footer>
-
-<!-- ============ COMMAND PALETTE ============ -->
-<dialog id="palette" aria-label="Jump to a project">
-  <div class="palette-box">
-    <div class="palette-input-row">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="text" id="palette-input" placeholder="Search projects or run a command…" autocomplete="off" />
-    </div>
-    <div class="palette-results" id="palette-results"></div>
-  </div>
-</dialog>
-
-<!-- ============ REPO PREVIEW ============ -->
-<dialog id="preview" aria-label="Project preview">
-  <div class="preview-box" id="preview-content"></div>
-</dialog>
-
-<!-- ============ SITE EDITOR ============ -->
-<button class="editor-fab" id="editor-fab" title="Open site editor" aria-label="Open site editor">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-</button>
-<dialog id="editor" aria-label="Site editor">
-  <div class="editor-box">
-    <div class="editor-head">
-      <h3>Site editor</h3>
-      <button class="icon-btn" id="editor-close" aria-label="Close editor">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <div class="editor-body">
-
-      <div class="editor-group">
-        <h4>Profile</h4>
-        <div class="editor-input-row">
-          <label for="cfg-name">Display name</label>
-          <input class="editor-input" id="cfg-name" placeholder="(use GitHub name)" />
-        </div>
-        <div class="editor-input-row">
-          <label for="cfg-tagline">Tagline</label>
-          <input class="editor-input" id="cfg-tagline" placeholder="(use GitHub bio)" />
-        </div>
-        <div class="editor-input-row">
-          <label for="cfg-accent">Accent colour (hex)</label>
-          <input class="editor-input" id="cfg-accent" placeholder="#2f6fed" />
-        </div>
-      </div>
-
-      <div class="editor-group">
-        <h4>Page sections — show, hide, reorder</h4>
-        <p class="editor-note" style="margin-bottom: var(--space-sm)">This changes what visitors see, top to bottom, without touching any code.</p>
-        <div id="arrange-list"></div>
-      </div>
-
-      <div class="editor-group">
-        <h4>Projects — show, feature, reorder</h4>
-        <div id="repo-list"></div>
-      </div>
-
-      <div class="editor-group">
-        <h4>Live page snapshots</h4>
-        <p class="editor-note">Cards show saved screenshots of the public pages. Failed captures keep the previous image.</p>
-        <div class="editor-input-row">
-          <label for="cfg-snapshot-hours">Refresh screenshots</label>
-          <select class="editor-input" id="cfg-snapshot-hours">
-            <option value="24">Daily</option>
-            <option value="168">Weekly</option>
-            <option value="720">Every 30 days</option>
-          </select>
-        </div>
-        <a class="btn" id="snapshot-refresh-link" target="_blank" rel="noopener">Refresh now on GitHub</a>
-        <p class="editor-note">Choose “Run workflow” to capture new screenshots now. Publish interval changes to apply them for everyone.</p>
-      </div>
-
-      <div class="editor-group">
-        <h4>Publish</h4>
-        <p class="editor-note" id="connect-note" style="margin-bottom: var(--space-sm)">
-          Edits above preview instantly for you only. Connect GitHub once to publish them for every visitor with one click — no visiting github.com.
-        </p>
-        <div id="connect-off">
-          <div class="editor-input-row">
-            <label for="gh-token">GitHub personal access token</label>
-            <input class="editor-input" id="gh-token" type="password" placeholder="github_pat_…" autocomplete="off" />
-          </div>
-          <p class="editor-note" style="margin-bottom: var(--space-sm)">
-            Use a <b>fine-grained</b> token scoped only to this one repository, with <b>Contents: Read and write</b> permission — nothing else. It's stored only in this browser (localStorage) and sent only to <code>api.github.com</code>.
-          </p>
-          <button class="btn" id="gh-connect" style="width:100%">Connect GitHub</button>
-        </div>
-        <div id="connect-on" style="display:none">
-          <div class="connect-state on" style="margin-bottom: var(--space-sm)"><span class="dot"></span> Connected to <code id="connect-repo"></code></div>
-          <button class="btn" id="gh-disconnect" style="width:100%">Disconnect</button>
-        </div>
-      </div>
-
-    </div>
-    <div class="editor-foot">
-      <button class="btn" id="editor-reset">Reset draft</button>
-      <button class="btn primary" id="editor-publish">Publish</button>
-    </div>
-  </div>
-</dialog>
-
-<div class="toast" id="toast"></div>
-
-<script src="site-settings.js" defer></script>
-<script src="app.js" defer></script>
-<script src="flair.js" defer></script>
+<script type="module">
+import { start, shells, smooth } from "./core.js";
+import * as T from "./vendor/three.module.min.js";
+const G = { mine: 0xffb49c, "hawk-2": 0xffd97a, robotics: 0x7fdcf5, other: 0xd6e6e6 };
+const css = getComputedStyle(document.documentElement), K = k => new T.Color(css.getPropertyValue("--k-" + k).trim());
+const film = {
+  vertexShader: `uniform float t, seed, wob; varying vec3 n, v, p;
+    void main(){ vec3 q = position; float w = sin(q.x*2.1/wob+t*.9+seed)*sin(q.y*1.7/wob-t*.7+seed*2.)*sin(q.z*1.9/wob+t*.6); q += normal*w*wob*.035;
+      vec4 m = modelViewMatrix*vec4(q,1.); n = normalize(normalMatrix*normal); v = normalize(-m.xyz); p = position/wob; gl_Position = projectionMatrix*m; }`,
+  fragmentShader: `uniform float t, seed, hot, dim; uniform vec4 tint; varying vec3 n, v, p;
+    void main(){ vec3 N = normalize(n), V = normalize(v); float f = 1.-abs(dot(N,V)); float flow = sin(p.y*2.6+sin(p.x*2.+t*.35+seed)*1.1+t*.22)*.18;
+      vec3 c = .62+.42*cos(6.2831*(f*1.15+flow+seed*.13+vec3(0.,.33,.62))); c = mix(c, tint.rgb*(.85+.3*flow), tint.a);
+      float s = pow(max(dot(N,normalize(vec3(-.45,.62,.64))),0.),160.)+.45*pow(max(dot(N,normalize(vec3(.5,-.5,.7))),0.),90.);
+      float a = .05+pow(f,2.1)*.92+hot*.14; gl_FragColor = vec4(mix(c,vec3(1.),clamp(s,0.,1.)), clamp(a+s,0.,1.)*dim);
+      #include <colorspace_fragment>
+    }`,
+};
+// One dot per commit, lit as a small glossy sphere by the same lights as the bubbles. The edge is one pixel soft at any size.
+const pearl = at => `varying vec3 tone; varying float a; varying vec2 spot; void main(){ vec2 d = (${at}-.5)*2.; float r = length(d), px = fwidth(r); if(r>1.) discard;
+  vec3 N = vec3(d.x,-d.y,sqrt(max(1.-r*r,0.))), L = normalize(vec3(-.45,.62,.64)); float lit = dot(N,L)*.5+.5, rim = pow(1.-N.z,3.);
+  vec3 c = tone*mix(vec3(.1,.17,.22),vec3(1.12),smoothstep(-.02,1.02,lit)); c += tone*.2*pow(max(dot(N,normalize(vec3(.5,-.62,.35))),0.),3.);
+  c = mix(c, .6+.4*cos(6.2831*(N.y*.45+N.x*.2+vec3(0.,.33,.62))), rim*.3);
+  float shine = pow(max(dot(N,normalize(vec3(-.36,.5,.79))),0.),140.)+.16*pow(max(dot(N,normalize(vec3(-.36,.5,.79))),0.),14.)+.3*pow(max(dot(N,normalize(vec3(.42,-.45,.79))),0.),70.);
+  gl_FragColor = vec4(mix(c,vec3(1.),min(shine,1.)), a*(1.-smoothstep(1.-min(px*1.5,.5),1.,r)));
+  #include <colorspace_fragment>
+}`;
+const inBall = `attribute vec3 at, color; attribute float size, w; uniform float px, t, seed, dim, part, away; uniform vec3 rt, up, fw; varying vec3 tone; varying float a; varying vec2 spot;
+  void main(){ vec3 q = at; q.y += sin(t*.7+at.x*5.+seed)*.03; q.x += cos(t*.5+at.z*5.+seed)*.03;
+    // Parting: every commit slides straight out from the middle, at full size and depth, until it is off the screen.
+    float u = clamp((part-w*.12)/.88,0.,1.); u = u*u*u*(u*(u*6.-15.)+10.);
+    float x = dot(q,rt), y = dot(q,up), r = length(vec2(x,y)), ang = r>1e-3 ? atan(y,x) : w*6.2831; q += (rt*cos(ang)+up*sin(ang))*away*u;
+    // A camera-facing square per commit. Unlike point sprites, it has no size limit and doesn't vanish at the screen's edge.
+    vec4 m = modelViewMatrix*vec4(q,1.); m.xy += position.xy*max(size, 1.6*-m.z/px); gl_Position = projectionMatrix*m; spot = vec2(uv.x,1.-uv.y); tone = color;
+    a = dim; }`;
+// The central dots: position is the resting place inside the bubble, cell is the spot in the commit graph on the page.
+const flight = `attribute vec3 cell; attribute float wait; uniform float px, t, mixing, intro, shown; uniform vec4 box; uniform vec2 view, clip; uniform float plane; varying vec3 tone; varying float a; varying vec2 spot;
+  void main(){ spot = vec2(0.); float s = t*.05, c = cos(s), z = sin(s); vec3 q = vec3(position.x*c-position.z*z, position.y+sin(t*.6+wait*40.)*.04, position.x*z+position.z*c);
+    float k = smoothstep(wait*.45, wait*.45+.55, mixing); vec2 pos = box.xy+cell.xy*box.z; vec3 flat3 = vec3((pos.x-view.x*.5)*plane, (view.y*.5-pos.y)*plane, 0.);
+    vec3 w = mix(q, flat3, k); w.x += sin(k*3.1416)*sin(wait*60.)*.35; w.y += sin(k*3.1416)*(.3+wait*.5);
+    vec4 m = modelViewMatrix*vec4(w,1.); gl_Position = projectionMatrix*m; gl_PointSize = max(mix(.052*px/-m.z, cell.z*box.w, k), 1.5);
+    float rim = smoothstep(.72,1.,length(q.xy)/2.8); a = mix(mix(1.,rim,intro),1.,k); if(k>.98 && (pos.x<clip.x||pos.x>clip.y)) a = 0.; a *= shown; if(a<.01) gl_Position = vec4(2.,2.,2.,1.);
+    tone = mix(vec3(1.,.72,.56), vec3(1.,.93,.88), fract(wait*7.)); }`;
+const mats = [], dots = [], groups = new Map(), bonds = []; let lines, meDisc, hubDots, box, rects;
+const GA = Math.PI * (3 - Math.sqrt(5)), rnd = i => { const x = Math.sin(i * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
+function cells(svg, days) {
+  // Same walk as the calendar in core.js: one rect per day, first column starts on a Sunday.
+  const rs = [...svg.querySelectorAll("rect")], keys = Object.keys(days).sort(), lead = new Date(keys[0] + "T12:00").getDay(), out = [];
+  keys.forEach((k, i) => { const r = rs[i + lead], n = days[k]; if (!r || !n) return; const cx = +r.getAttribute("x") + 5.5, cy = +r.getAttribute("y") + 5.5, R = Math.min(5.6, 1.9 * Math.sqrt(n)), d = Math.max(2 * R / Math.sqrt(n) * .92, 1.05);
+    for (let q = 0; q < n; q++) { const rr = n === 1 ? 0 : Math.sqrt((q + .5) / n) * (R - d / 2); out.push(cx + Math.cos(GA * q) * rr, cy + Math.sin(GA * q) * rr, d); } });
+  return new Float32Array(out);
+}
+const axis = [new T.Vector3(), new T.Vector3(), new T.Vector3()], VIEW = { theta: .5, phi: 1.2 };
+// How close the camera sits to an open repo.
+const focusDist = (r, camera) => r / Math.sin(camera.fov * Math.PI / 360) * .72;
+start({
+  live: true, staged: true, snug: true, hub: 3, view: VIEW,
+  size: n => .5 + Math.log1p(n.heat) * .235,
+  place: (n, l) => shells(n, l, { near: 4.7, far: 9.8, hub: 3, view: VIEW }),
+  pose: (k, cal, { camera, small }) => ({ theta: 0, phi: Math.PI / 2, dist: 3 / Math.sin(Math.atan(Math.tan(camera.fov * Math.PI / 360) * (small ? 1.02 : 1.5))), ox: 0, oy: 0 }),
+  focus: ({ node, camera }) => ({ dist: focusDist(node.r, camera) }),
+  resize(ctx) { const v = ctx.gl.domElement.height / (2 * Math.tan(ctx.camera.fov * Math.PI / 360)); for (const m of [hubDots.material, ...dots]) m.uniforms.px.value = v; },
+  async build({ scene, nodes, links, byId, hub, data }) {
+    const bubble = (n, i, tint) => {
+      const c = new T.Color(tint ?? 0xffffff), m = new T.ShaderMaterial({ ...film, transparent: true, depthWrite: false, uniforms: { t: { value: 0 }, seed: { value: i * 1.7 }, hot: { value: 0 }, dim: { value: 1 }, wob: { value: n.r }, tint: { value: new T.Vector4(c.r, c.g, c.b, tint ? .72 : 0) } } });
+      const g = new T.Group(), s = new T.Mesh(new T.SphereGeometry(n.r, n === hub ? 128 : 96, n === hub ? 80 : 60), m); s.renderOrder = 2; g.add(s); g.position.copy(n.pos); g.film = m; g.r = n.r; mats.push(m); groups.set(n.id, g); scene.add(g); return g;
+    };
+    const HG = bubble(hub, 0);
+    new T.TextureLoader().load("data/avatar.jpg", t => { t.colorSpace = T.SRGBColorSpace; meDisc = new T.Mesh(new T.CircleGeometry(1.55, 48), new T.MeshBasicMaterial({ map: t, transparent: true, opacity: 0 })); meDisc.renderOrder = 1; HG.add(meDisc); });
+    const svg = document.querySelector(".year .cal svg"); box = document.querySelector(".year .cal"); rects = svg;
+    const cell = cells(svg, data.calendar), N = cell.length / 3, pos = new Float32Array(N * 3), wait = new Float32Array(N);
+    for (let i = 0; i < N; i++) { const j = Math.floor(rnd(i) * 1e6) % N, y = 1 - 2 * (j + .5) / N, q = Math.sqrt(1 - y * y), r = 1.75 + 1.05 * Math.cbrt(rnd(i + 9000)); pos.set([Math.cos(GA * j) * q * r, y * r, Math.sin(GA * j) * q * r], i * 3); wait[i] = rnd(i + 20000); }
+    const geo = new T.BufferGeometry(); geo.setAttribute("position", new T.BufferAttribute(pos, 3)); geo.setAttribute("cell", new T.BufferAttribute(cell, 3)); geo.setAttribute("wait", new T.BufferAttribute(wait, 1));
+    hubDots = new T.Points(geo, new T.ShaderMaterial({ vertexShader: flight, fragmentShader: pearl("gl_PointCoord"), transparent: true, depthWrite: false, uniforms: { px: { value: 1 }, t: { value: 0 }, mixing: { value: 0 }, intro: { value: 1 }, shown: { value: 1 }, box: { value: new T.Vector4() }, view: { value: new T.Vector2() }, clip: { value: new T.Vector2() }, plane: { value: 1 } } })); hubDots.frustumCulled = false; hubDots.renderOrder = 1; scene.add(hubDots);
+    const pale = new T.Color(0x5e9aa0), square = new T.PlaneGeometry(1, 1);
+    nodes.forEach((n, i) => {
+      const g = bubble(n, i + 1, G[n.group]); if (!n.commits) return;
+      const ages = Object.entries(n.days).sort().flatMap(([d, c]) => Array(c).fill((new Date(data.built) - new Date(d)) / 864e5)), c = ages.length, R = n.r * .8, size = Math.min(R * 1.15 / Math.cbrt(c), .34), p = [], col = [], sz = [], hue = new T.Color(G[n.group]);
+      ages.forEach((age, q) => { const y = 1 - 2 * (q + .5) / c, s = Math.sqrt(1 - y * y), r = c === 1 ? 0 : (R - size / 2) * Math.cbrt(.25 + .75 * rnd(q + i * 500)); p.push(Math.cos(GA * q) * s * r, y * r, Math.sin(GA * q) * s * r); const k = pale.clone().lerp(hue, 2 ** (-age / 45)); col.push(k.r, k.g, k.b); sz.push(size); });
+      const f = new T.InstancedBufferGeometry().copy(square); f.instanceCount = c;
+      const rows = ages.map((_, q) => [...p.slice(q * 3, q * 3 + 3), ...col.slice(q * 3, q * 3 + 3), sz[q], rnd(q * 3 + i * 700)]), pack = new T.InstancedInterleavedBuffer(new Float32Array(rows.flat()), 8).setUsage(T.DynamicDrawUsage);
+      f.setAttribute("at", new T.InterleavedBufferAttribute(pack, 3, 0)); f.setAttribute("color", new T.InterleavedBufferAttribute(pack, 3, 3)); f.setAttribute("size", new T.InterleavedBufferAttribute(pack, 1, 6)); f.setAttribute("w", new T.InterleavedBufferAttribute(pack, 1, 7));
+      // Draw far commits first, so near ones cover them with clean edges.
+      const seenFrom = new T.Vector3();
+      g.sort = fw => {
+        if (seenFrom.distanceToSquared(fw) < 1e-5) return; seenFrom.copy(fw);
+        for (const o of rows) o.z = o[0] * fw.x + o[1] * fw.y + o[2] * fw.z;
+        rows.sort((a, b) => a.z - b.z); rows.forEach((o, q) => pack.array.set(o, q * 8)); pack.needsUpdate = true;
+      };
+      const m = new T.ShaderMaterial({ vertexShader: inBall, fragmentShader: pearl("spot"), transparent: true, depthWrite: false, uniforms: { px: { value: 1 }, t: { value: 0 }, seed: { value: i }, dim: { value: 1 }, part: { value: 0 }, away: { value: 1 }, rt: { value: new T.Vector3() }, up: { value: new T.Vector3() }, fw: { value: new T.Vector3() } } }); g.dots = m; dots.push(m); const o = new T.Mesh(f, m); o.frustumCulled = false; o.renderOrder = 1; g.add(o);
+    });
+    const pts = nodes.flatMap(n => { const d = n.pos.clone().normalize(); return [d.clone().multiplyScalar(hub.r), n.pos.clone().addScaledVector(d, -n.r)]; });
+    lines = new T.LineSegments(new T.BufferGeometry().setFromPoints(pts), new T.LineBasicMaterial({ color: 0xf1fbf8, transparent: true, opacity: 0 })); scene.add(lines);
+    for (const l of links) {
+      const a = byId.get(l.a), b = byId.get(l.b), d = b.pos.clone().sub(a.pos).normalize(), p = a.pos.clone().addScaledVector(d, a.r), q = b.pos.clone().addScaledVector(d, -b.r), mid = p.clone().add(q).multiplyScalar(.5), need = hub.r + .8;
+      mid.setLength(Math.max(mid.length() * 1.06, need + (need - mid.length()) * .8));
+      const m = new T.Mesh(new T.TubeGeometry(new T.QuadraticBezierCurve3(p, mid, q), 28, .055, 8), new T.MeshBasicMaterial({ color: K(l.kind), transparent: true })); m.link = l; bonds.push(m); scene.add(m);
+    }
+  },
+  // Only targets are set here; update() eases toward them.
+  highlight(n) { for (const [id, g] of groups) g.hotTo = n && id === n.id ? 1 : 0; for (const b of bonds) b.to = !n || b.link.a === n.id || b.link.b === n.id ? 1 : .13; },
+  update(ctx, dt, now) {
+    const { camera, mix, calm, calK, dist, W, H, state, open, parted } = ctx, near = ms => calm ? 1 : 1 - Math.exp(-dt / ms), walk = (v, to, ms) => calm ? to : v < to ? Math.min(to, v + dt / ms) : Math.max(to, v - dt / ms);
+    const t = calm ? 0 : now / 1000, u = hubDots.material.uniforms; for (const m of [...mats, ...dots, hubDots.material]) m.uniforms.t.value = t;
+    const want = state === "intro" ? Math.min(1, Math.max(0, calK * 1.7 - .35)) : 0; u.mixing.value = calm ? Math.round(want) : u.mixing.value + (want - u.mixing.value) * (1 - Math.exp(-dt / 260)); u.intro.value = 1 - mix;
+    if (state === "intro") { const r = rects.getBoundingClientRect(), b = box.getBoundingClientRect(), dpr = Math.min(devicePixelRatio, 2), s = r.width / rects.viewBox.baseVal.width; u.box.value.set(r.left, r.top, s, s * dpr); u.view.value.set(W, H); u.clip.value.set(b.left, b.right); u.plane.value = 2 * dist * Math.tan(camera.fov * Math.PI / 360) / H; }
+    // Everything but the open repo fades while the camera glides in. Farther bubbles are a little fainter, so depth reads.
+    const alone = state === "repo", rt = axis[0], up = axis[1], fw = axis[2]; camera.matrixWorld.extractBasis(rt, up, fw); let out = 0;
+    for (const [id, g] of groups) {
+      const me = id === "me", mine = alone && id === open; g.show = walk(g.show ?? 1, !alone || mine ? 1 : 0, 1000); g.part = walk(g.part ?? 0, mine && parted ? 1 : 0, mine ? 2400 : 1000); g.hot = (g.hot ?? 0) + ((g.hotTo ?? 0) - (g.hot ?? 0)) * near(140);
+      const seen = smooth(g.show), far = me ? 0 : Math.min(1, Math.max(0, (camera.position.distanceTo(g.position) - camera.position.length()) / 12 * .5 + .5)); g.lit = (g.lit ?? 1) + ((mine ? 1 : 1 - far * .5) - (g.lit ?? 1)) * near(300);
+      const k = g.lit * seen * (me ? 1 : smooth(Math.min(1, mix * 1.6))); g.film.uniforms.dim.value = k; g.film.uniforms.hot.value = g.hot; g.visible = k > .003;
+      if (g.dots) { if (g.visible) g.sort(fw); const v = g.dots.uniforms; v.dim.value = k; v.part.value = g.part; if (mine) v.away.value = (focusDist(g.r, camera) + g.r) * Math.tan(camera.fov * Math.PI / 360) * Math.hypot(1, W / H) + .4; v.rt.value.copy(rt); v.up.value.copy(up); v.fw.value.copy(fw); }
+      if (me) { out = seen; u.shown.value = seen; } if (mine) ctx.partK = g.part;
+    }
+    if (meDisc) { meDisc.quaternion.copy(camera.quaternion); meDisc.material.opacity = smooth(Math.max(0, mix * 2 - 1)) * out; }
+    const web = smooth(mix) * out; lines.visible = web > 0; lines.material.opacity = .17 * web;
+    for (const b of bonds) { b.now = (b.now ?? 1) + ((b.to ?? 1) - (b.now ?? 1)) * near(140); b.material.opacity = b.now * web; b.visible = web > .003; }
+  },
+});
+</script>
 </body>
 </html>

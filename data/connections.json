@@ -1,0 +1,295 @@
+{
+  "groups": {
+    "mine": "My own",
+    "hawk-2": "hawk² team",
+    "robotics": "Robotics",
+    "other": "Forks"
+  },
+  "outside": [
+    {
+      "repo": "hawk-2/talonLMS-prod",
+      "group": "hawk-2"
+    },
+    {
+      "repo": "hawk-2/Osprey",
+      "group": "hawk-2"
+    },
+    {
+      "repo": "hawk-2/merlin",
+      "group": "hawk-2"
+    },
+    {
+      "repo": "hawk-2/docs",
+      "group": "hawk-2"
+    },
+    {
+      "repo": "hawk-2/.github",
+      "group": "hawk-2"
+    },
+    {
+      "repo": "hawk-2/concept1",
+      "group": "hawk-2"
+    },
+    {
+      "repo": "RoHawks/2027_TestChassis",
+      "group": "robotics"
+    },
+    {
+      "repo": "RoHawks/frc-scouting-app-site",
+      "group": "robotics"
+    },
+    {
+      "repo": "Rohawklings/2025-32863",
+      "group": "robotics"
+    },
+    {
+      "repo": "Rohawklings/example-code",
+      "group": "robotics"
+    },
+    {
+      "repo": "high-1/team-generator",
+      "group": "mine"
+    },
+    {
+      "repo": "hawk-2/LMSpec",
+      "group": "hawk-2"
+    },
+    {
+      "repo": "hawk-2/Corvus",
+      "group": "hawk-2"
+    },
+    {
+      "repo": "hawk-2/Rook",
+      "group": "hawk-2"
+    },
+    {
+      "repo": "hawk-2/Myna",
+      "group": "hawk-2"
+    },
+    {
+      "repo": "hawk-2/Weaver",
+      "group": "hawk-2"
+    },
+    {
+      "repo": "hawk-2/alula",
+      "group": "hawk-2"
+    },
+    {
+      "repo": "hawk-2/kestrel",
+      "group": "hawk-2"
+    },
+    {
+      "repo": "hawk-2/calamus",
+      "group": "hawk-2"
+    }
+  ],
+  "leaveOut": [
+    "highestinthesky/highestinthesky.github.io",
+    "highestinthesky/hazoc",
+    "hawk-2/TalonLMS"
+  ],
+  "groupOverrides": {
+    "highestinthesky/website-centerpieces": "robotics",
+    "highestinthesky/wordlebot": "other"
+  },
+  "links": [
+    {
+      "a": "hawk-2/Osprey",
+      "b": "hawk-2/talonLMS-prod",
+      "why": "Talon carries a copy of Osprey to link school accounts and load homework.",
+      "kind": "library"
+    },
+    {
+      "a": "hawk-2/docs",
+      "b": "hawk-2/talonLMS-prod",
+      "why": "The docs site introduces Talon.",
+      "kind": "related"
+    },
+    {
+      "a": "hawk-2/docs",
+      "b": "hawk-2/merlin",
+      "why": "The docs site introduces Merlin.",
+      "kind": "related"
+    },
+    {
+      "a": "highestinthesky/applications-for-xenia",
+      "b": "highestinthesky/applications-for-xenia-assets",
+      "why": "The assets repo holds every image on the site, with credits.",
+      "kind": "files"
+    },
+    {
+      "a": "Rohawklings/2025-32863",
+      "b": "Rohawklings/example-code",
+      "why": "Both are built on the FIRST Tech Challenge SDK.",
+      "kind": "related"
+    },
+    {
+      "a": "hawk-2/Corvus",
+      "b": "hawk-2/LMSpec",
+      "why": "Corvus turns Blackbaud's data into LMSpec records.",
+      "kind": "data"
+    },
+    {
+      "a": "hawk-2/merlin",
+      "b": "hawk-2/LMSpec",
+      "why": "Merlin turns Google Classroom's data into LMSpec records.",
+      "kind": "data"
+    },
+    {
+      "a": "hawk-2/LMSpec",
+      "b": "hawk-2/Osprey",
+      "why": "Osprey reads homework and grades in the LMSpec format.",
+      "kind": "data"
+    },
+    {
+      "a": "hawk-2/LMSpec",
+      "b": "hawk-2/Rook",
+      "why": "Rook passes LMSpec requests through the gateway.",
+      "kind": "data"
+    },
+    {
+      "a": "hawk-2/LMSpec",
+      "b": "hawk-2/kestrel",
+      "why": "Kestrel is a terminal client that speaks LMSpec.",
+      "kind": "data"
+    },
+    {
+      "a": "hawk-2/kestrel",
+      "b": "hawk-2/Corvus",
+      "why": "Kestrel gets its assignments from Corvus.",
+      "kind": "data"
+    },
+    {
+      "a": "hawk-2/Rook",
+      "b": "hawk-2/talonLMS-prod",
+      "why": "Talon uses Rook for gateway requests, access checks and storage.",
+      "kind": "library"
+    },
+    {
+      "a": "hawk-2/Myna",
+      "b": "hawk-2/talonLMS-prod",
+      "why": "Talon uses Myna to call AI models and check the replies.",
+      "kind": "library"
+    },
+    {
+      "a": "hawk-2/Weaver",
+      "b": "hawk-2/talonLMS-prod",
+      "why": "Talon uses Weaver to plan tasks around fixed events.",
+      "kind": "library"
+    },
+    {
+      "a": "hawk-2/alula",
+      "b": "hawk-2/talonLMS-prod",
+      "why": "Alula is the design system behind Talon's colors, type and controls.",
+      "kind": "library"
+    },
+    {
+      "a": "hawk-2/calamus",
+      "b": "hawk-2/talonLMS-prod",
+      "why": "Calamus is a database with Talon as its first intended user. The link isn't finished.",
+      "kind": "library"
+    },
+    {
+      "a": "highestinthesky/frc-scouting-app",
+      "b": "RoHawks/frc-scouting-app-site",
+      "why": "The site repo holds the published build of this app.",
+      "kind": "files"
+    },
+    {
+      "a": "highestinthesky/rohawks-centerpiece",
+      "b": "highestinthesky/website-centerpieces",
+      "why": "Both hold the frames of the Sandstorm robot fly-through.",
+      "kind": "files"
+    },
+    {
+      "a": "highestinthesky/agenda-app",
+      "b": "highestinthesky/apple-mail-mcp",
+      "why": "Both include an MCP server, so AI assistants can use them.",
+      "kind": "related"
+    },
+    {
+      "a": "highestinthesky/c19-data",
+      "b": "highestinthesky/videogame_revenue_raw",
+      "why": "Both are datasets.",
+      "kind": "related"
+    }
+  ],
+  "privateOk": {
+    "highestinthesky/aim-trainer": {
+      "description": "A native Mac aim trainer, written in Swift and Metal."
+    },
+    "highestinthesky/frc-scouting-app": {
+      "description": "FRC Scouting Application for 3419 Rohawks",
+      "group": "robotics"
+    },
+    "highestinthesky/agenda-app": {
+      "description": "A personal to-do app: a website and a Mac menu bar app that stay in sync.",
+      "hideLive": true
+    },
+    "highestinthesky/apple-mail-mcp": {
+      "description": "Lets an AI assistant search, sort and draft mail. Nothing sends without a passkey."
+    },
+    "highestinthesky/rohawks-centerpiece": {
+      "description": "The robot fly-through for the Rohawks home page.",
+      "group": "robotics"
+    },
+    "highestinthesky/ai-stats-plus": {
+      "description": "A Mac widget that adds up AI use. A modified copy of AI Stats by Bolly."
+    }
+  },
+  "descriptions": {
+    "hawk-2/talonLMS-prod": "Plan your own homework evening, see how it really went, and plan the next one better.",
+    "highestinthesky/password-manager": "Alternative Passwords Manager for Mac or website use - open-file exports and easy imports."
+  },
+  "care": {
+    "_about": "0 to 10: how much Haolun seems to care about the repo right now. Higher sits closer to the center. Reviewed 2026-12-31.",
+    "hawk-2/talonLMS-prod": 10,
+    "hawk-2/concept1": 9,
+    "highestinthesky/frc-scouting-app": 8.5,
+    "highestinthesky/aim-trainer": 8,
+    "highestinthesky/orca-blocks": 7,
+    "highestinthesky/ai-stats-plus": 6.5,
+    "highestinthesky/apple-mail-mcp": 6,
+    "highestinthesky/agenda-app": 6,
+    "highestinthesky/spanish-practice": 6,
+    "hawk-2/Osprey": 5.5,
+    "hawk-2/LMSpec": 5,
+    "hawk-2/alula": 5,
+    "hawk-2/Weaver": 5,
+    "hawk-2/Myna": 5,
+    "hawk-2/Rook": 5,
+    "hawk-2/merlin": 5,
+    "hawk-2/Corvus": 4.5,
+    "hawk-2/.github": 4.5,
+    "hawk-2/docs": 4,
+    "hawk-2/calamus": 3.5,
+    "hawk-2/kestrel": 3,
+    "RoHawks/frc-scouting-app-site": 4.5,
+    "RoHawks/2027_TestChassis": 4,
+    "highestinthesky/myTime": 4.5,
+    "highestinthesky/word-games": 4,
+    "highestinthesky/applications-for-xenia": 4,
+    "highestinthesky/daily-words": 3.5,
+    "Rohawklings/2025-32863": 3,
+    "highestinthesky/rohawks-centerpiece": 3,
+    "highestinthesky/algorithm-visualizer": 0.5,
+    "highestinthesky/applications-for-xenia-assets": 2,
+    "highestinthesky/website-centerpieces": 1.5,
+    "high-1/team-generator": 1.5,
+    "highestinthesky/password-manager": 0.5,
+    "Rohawklings/example-code": 1,
+    "highestinthesky/c19-data": 0.5,
+    "highestinthesky/videogame_revenue_raw": 0.5,
+    "highestinthesky/wordlebot": 0.5
+  },
+  "kinds": {
+    "library": "Library it uses",
+    "data": "Passes data",
+    "files": "Holds its files",
+    "related": "Related"
+  },
+  "abandoned": [
+    "highestinthesky/algorithm-visualizer",
+    "highestinthesky/password-manager"
+  ]
+}
