@@ -28,7 +28,7 @@ html:not([data-state="intro"]):not(.nogl) #intro { opacity: 0; visibility: hidde
 .cal { overflow-x: auto; max-width: 100%; border-radius: 4px; } .cal svg { display: block; width: 100%; min-width: 20rem; height: auto; }
 .cal rect.on { stroke: var(--ink); stroke-width: 1.5; }
 #tip { position: fixed; left: 0; top: 0; z-index: 5; padding: .3rem .65rem; border-radius: .6rem; background: var(--ink); color: var(--bg); font-size: .875rem; font-weight: 600; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s linear; } #tip.show { opacity: 1; }
-.year .cal svg { min-width: 40rem; }
+.year .cal { overflow: visible; } .year .cal svg { min-width: 0; margin-inline: auto; overflow: visible; }
 .cal rect { rx: var(--cell, 2px); } .cal text { font: 500 10px var(--body); fill: currentColor; }
 .c0 { fill: var(--c0); } .c1 { fill: var(--c1); } .c2 { fill: var(--c2); } .c3 { fill: var(--c3); } .c4 { fill: var(--c4); }
 .lately ul { display: grid; width: min(100%, 34rem); } .lately li a { display: grid; gap: .1rem; padding: .8rem 0; text-decoration: none; border-bottom: 1.5px solid var(--line); } .lately li a:hover b { text-decoration: underline; } .lately b { font-size: 1.2rem; font-weight: 650; }

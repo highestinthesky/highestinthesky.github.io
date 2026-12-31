@@ -81,6 +81,50 @@
     {
       "repo": "hawk-2/calamus",
       "group": "hawk-2"
+    },
+    {
+      "repo": "hawk-2/Aerie-eVal",
+      "group": "hawk-2"
+    },
+    {
+      "repo": "hawk-2/perch",
+      "group": "hawk-2"
+    },
+    {
+      "repo": "hawk-2/stoop",
+      "group": "hawk-2"
+    },
+    {
+      "repo": "hawk-2/plume",
+      "group": "hawk-2"
+    },
+    {
+      "repo": "hawk-2/gyre",
+      "group": "hawk-2"
+    },
+    {
+      "repo": "hawk-2/falconer",
+      "group": "hawk-2"
+    },
+    {
+      "repo": "hawk-2/roost",
+      "group": "hawk-2"
+    },
+    {
+      "repo": "hawk-2/hawkeye",
+      "group": "hawk-2"
+    },
+    {
+      "repo": "hawk-2/lure",
+      "group": "hawk-2"
+    },
+    {
+      "repo": "hawk-2/flight",
+      "group": "hawk-2"
+    },
+    {
+      "repo": "hawk-2/glide",
+      "group": "hawk-2"
     }
   ],
   "leaveOut": [
@@ -213,6 +257,108 @@
       "b": "highestinthesky/videogame_revenue_raw",
       "why": "Both are datasets.",
       "kind": "related"
+    },
+    {
+      "a": "hawk-2/perch",
+      "b": "hawk-2/Aerie-eVal",
+      "why": "eVal uses Perch to work out what happened in a match.",
+      "kind": "library"
+    },
+    {
+      "a": "hawk-2/stoop",
+      "b": "hawk-2/Aerie-eVal",
+      "why": "eVal uses Stoop to review single fights.",
+      "kind": "library"
+    },
+    {
+      "a": "hawk-2/plume",
+      "b": "hawk-2/Aerie-eVal",
+      "why": "eVal uses Plume to show what each ability achieved.",
+      "kind": "library"
+    },
+    {
+      "a": "hawk-2/gyre",
+      "b": "hawk-2/Aerie-eVal",
+      "why": "eVal uses Gyre to read whole rounds.",
+      "kind": "library"
+    },
+    {
+      "a": "hawk-2/falconer",
+      "b": "hawk-2/Aerie-eVal",
+      "why": "eVal uses Falconer to explain deaths and find repeated habits.",
+      "kind": "library"
+    },
+    {
+      "a": "hawk-2/roost",
+      "b": "hawk-2/Aerie-eVal",
+      "why": "eVal builds its screens on Roost.",
+      "kind": "library"
+    },
+    {
+      "a": "hawk-2/hawkeye",
+      "b": "hawk-2/Aerie-eVal",
+      "why": "eVal uses Hawkeye for match statistics.",
+      "kind": "library"
+    },
+    {
+      "a": "hawk-2/lure",
+      "b": "hawk-2/Aerie-eVal",
+      "why": "eVal uses Lure to choose and word its advice.",
+      "kind": "library"
+    },
+    {
+      "a": "hawk-2/flight",
+      "b": "hawk-2/Aerie-eVal",
+      "why": "eVal uses Flight to replay matches on the map and duels in 3D.",
+      "kind": "library"
+    },
+    {
+      "a": "hawk-2/glide",
+      "b": "hawk-2/Aerie-eVal",
+      "why": "eVal uses Glide for movement on its screens.",
+      "kind": "library"
+    },
+    {
+      "a": "hawk-2/stoop",
+      "b": "hawk-2/perch",
+      "why": "Stoop is built on Perch.",
+      "kind": "library"
+    },
+    {
+      "a": "hawk-2/plume",
+      "b": "hawk-2/perch",
+      "why": "Plume is built on Perch.",
+      "kind": "library"
+    },
+    {
+      "a": "hawk-2/gyre",
+      "b": "hawk-2/perch",
+      "why": "Gyre is built on Perch.",
+      "kind": "library"
+    },
+    {
+      "a": "hawk-2/falconer",
+      "b": "hawk-2/perch",
+      "why": "Falconer is built on Perch.",
+      "kind": "library"
+    },
+    {
+      "a": "hawk-2/hawkeye",
+      "b": "hawk-2/roost",
+      "why": "Hawkeye is built on Roost.",
+      "kind": "library"
+    },
+    {
+      "a": "hawk-2/lure",
+      "b": "hawk-2/roost",
+      "why": "Lure is built on Roost.",
+      "kind": "library"
+    },
+    {
+      "a": "hawk-2/flight",
+      "b": "hawk-2/roost",
+      "why": "Flight is built on Roost.",
+      "kind": "library"
     }
   ],
   "privateOk": {
@@ -240,7 +386,8 @@
   },
   "descriptions": {
     "hawk-2/talonLMS-prod": "Plan your own homework evening, see how it really went, and plan the next one better.",
-    "highestinthesky/password-manager": "Alternative Passwords Manager for Mac or website use - open-file exports and easy imports."
+    "highestinthesky/password-manager": "Alternative Passwords Manager for Mac or website use - open-file exports and easy imports.",
+    "hawk-2/Aerie-eVal": "The live eVal site, which reviews Valorant replays."
   },
   "care": {
     "_about": "0 to 10: how much Haolun seems to care about the repo right now. Higher sits closer to the center. Reviewed 2026-12-31.",
@@ -281,7 +428,18 @@
     "Rohawklings/example-code": 1,
     "highestinthesky/c19-data": 0.5,
     "highestinthesky/videogame_revenue_raw": 0.5,
-    "highestinthesky/wordlebot": 0.5
+    "highestinthesky/wordlebot": 0.5,
+    "hawk-2/Aerie-eVal": 8,
+    "hawk-2/perch": 6,
+    "hawk-2/stoop": 5,
+    "hawk-2/plume": 5,
+    "hawk-2/gyre": 5,
+    "hawk-2/falconer": 5,
+    "hawk-2/roost": 6,
+    "hawk-2/hawkeye": 5,
+    "hawk-2/lure": 5,
+    "hawk-2/flight": 5,
+    "hawk-2/glide": 5
   },
   "kinds": {
     "library": "Library it uses",

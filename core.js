@@ -46,6 +46,13 @@ export function calendar(days, label, from, to, unit = "commit") {
   return h("div", { class: "cal", tabindex: 0, role: "group", "aria-label": label }, svg);
 }
 
+// The year strip, folded into two rows of six months on narrow screens so it always fits.
+function fold(svg, two) {
+  const at = e => { e.at ??= [+e.getAttribute("x") / 13, +e.getAttribute("y")]; return e.at; }, all = [...svg.children], cols = Math.max(...all.map(e => at(e)[0])) + 1, half = two ? Math.ceil(cols / 2) : cols;
+  for (const e of all) { const [c, y] = at(e), low = c >= half; e.setAttribute("x", (low ? c - half : c) * 13); e.setAttribute("y", y + (low ? 122 : 0)); }
+  svg.setAttribute("viewBox", `0 0 ${half * 13 + (two ? 0 : 14)} ${two ? 232 : 110}`);
+}
+
 // Small deterministic force layout. The hub stays at the origin.
 export function layout(nodes, links, o = {}) {
   const { spread = 60, hub = 9, link = 4.5, flat = 1, group = .02, steps = 420 } = o;
@@ -80,9 +87,17 @@ export function shells(nodes, links, { near, far, hub, view }) {
   const g = Math.PI * (3 - Math.sqrt(5)), by = new Map(nodes.map(n => [n.id, n])), d = new T.Vector3(), D = far * 3;
   const out = new T.Vector3(Math.sin(view.theta) * Math.sin(view.phi), Math.cos(view.phi), Math.cos(view.theta) * Math.sin(view.phi));
   const right = new T.Vector3(0, 1, 0).cross(out).normalize(), up = out.clone().cross(right);
-  [...nodes].sort((a, b) => a.group.localeCompare(b.group) || b.care - a.care).forEach((n, i) => {
-    const y = 1 - 2 * (i + .5) / nodes.length, r = Math.sqrt(1 - y * y);
-    n.shell = Math.max(near + (far - near) * (1 - n.care / 10) ** .85, hub + n.r + .7); n.pos = new T.Vector3(Math.cos(g * i) * r, y, Math.sin(g * i) * r).setLength(n.shell); n.v = new T.Vector3(); n.s = [0, 0, 1];
+  // Repos joined by links are a family. The big families each start on their own side and pairs start next to each other, so lines don't tangle.
+  const joined = new Map(nodes.map(n => [n.id, n.id])), root = id => { while (joined.get(id) !== id) id = joined.get(id); return id; };
+  for (const l of links) joined.set(root(l.a), root(l.b));
+  const count = {}; for (const n of nodes) { n.family = root(n.id); count[n.family] = (count[n.family] || 0) + 1; }
+  const big = Object.keys(count).filter(f => count[f] > 2).sort((a, b) => count[b] - count[a]);
+  const side = new Map(big.map((f, i) => { const t = 5.4 + i * 2 * Math.PI / big.length; return [f, right.clone().multiplyScalar(Math.cos(t)).addScaledVector(up, Math.sin(t))]; }));
+  [...nodes].sort((a, b) => b.care - a.care).forEach((n, i) => {
+    const y = 1 - 2 * (i + .5) / nodes.length, r = Math.sqrt(1 - y * y), to = side.get(n.family);
+    n.shell = Math.max(near + (far - near) * (1 - n.care / 10) ** .85, hub + n.r + .7); n.v = new T.Vector3(); n.s = [0, 0, 1];
+    n.pos = new T.Vector3(Math.cos(g * i) * r, y, Math.sin(g * i) * r); if (to) n.pos.multiplyScalar(count[n.family] > 2 ? 1.1 : .3).add(to); else if (count[n.family] === 2) side.set(n.family, n.pos.clone());
+    n.pos.setLength(n.shell);
   });
   const STEPS = 900;
   for (let s = 0; s < STEPS; s++) {
@@ -94,7 +109,7 @@ export function shells(nodes, links, { near, far, hub, view }) {
         a.v.addScaledVector(d, .12 / q ** 2 + (q < gap ? (gap - q) / q * .12 : 0));
         // Names sit under the bubbles, so leave more room above and below than at the sides.
         const x = a.s[0] - b.s[0], y = (a.s[1] - b.s[1]) * .8, w = Math.max(Math.hypot(x, y), .15), room = a.r * a.s[2] + b.r * b.s[2] + .75;
-        if (w < room) a.v.addScaledVector(right, x / w * (room - w) * .11).addScaledVector(up, y / w * (room - w) * .11);
+        if (w < room) a.v.addScaledVector(right, x / w * (room - w) * .18).addScaledVector(up, y / w * (room - w) * .18);
       }
       const w = Math.max(Math.hypot(a.s[0], a.s[1]), .15), clear = hub + a.r * a.s[2] + .35;
       if (w < clear) a.v.addScaledVector(right, a.s[0] / w * (clear - w) * .3).addScaledVector(up, a.s[1] / w * (clear - w) * .3);
@@ -185,6 +200,8 @@ export async function start(theme) {
   document.body.prepend(canvas, intro, labels, hud, key, panel, list);
   document.body.style.setProperty("--n", nodes.length); dayTips();
 
+  const strip = year.querySelector(".cal svg"), narrow = matchMedia("(max-width: 44rem)"); strip.parentNode.removeAttribute("tabindex"); fold(strip, narrow.matches);
+  narrow.addEventListener("change", () => { fold(strip, narrow.matches); theme.folded?.(); ctx.dirty = true; });
   // ---------- scene ----------
   let gl = null; const scene = new T.Scene(), camera = new T.PerspectiveCamera(38, 1, .1, 400);
   try { gl = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" }); } catch { /* handled below */ }
@@ -239,7 +256,7 @@ export async function start(theme) {
   let queued = 0, armed = false;
   const staged = () => theme.staged && gl && !calm.matches;
   function tell() {
-    armed = false; document.documentElement.classList.add("told"); panel.inert = false;
+    armed = false; document.documentElement.classList.add("told"); panel.inert = false; ctx.dirty = true;
     $("#panel-title").focus({ preventScroll: true });
   }
   function hush() { clearTimeout(queued); armed = false; ctx.parted = false; document.documentElement.classList.remove("told"); panel.inert = true; }
@@ -279,7 +296,7 @@ export async function start(theme) {
     // The end of the intro has left the lower half of the screen: pull the camera out.
     if ($(".lately").getBoundingClientRect().bottom < H * .5) location.hash = "#/graph";
   }, { passive: true });
-  year.addEventListener("scroll", () => { ctx.dirty = true; }, { capture: true, passive: true });
+  panel.addEventListener("scroll", () => { ctx.dirty = true; }, { passive: true });
   addEventListener("keydown", e => { if (e.key === "Escape" && state === "repo" && !list.open) location.hash = "#/graph"; });
 
   // ---------- drag, pinch, pick ----------
