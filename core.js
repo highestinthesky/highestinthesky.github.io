@@ -24,7 +24,7 @@ export const ease = k => k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2;
 export const smooth = k => k * k * k * (k * (k * 6 - 15) + 10);
 export const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
-export function calendar(days, label, from, to) {
+export function calendar(days, label, from, to, unit = "commit") {
   const start = new Date(from + "T12:00"); start.setDate(start.getDate() - start.getDay());
   const end = new Date(to + "T12:00"), counts = Object.values(days), top = Math.max(...counts, 1);
   const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
@@ -34,7 +34,7 @@ export function calendar(days, label, from, to) {
     const key = iso(d), n = days[key] || 0, r = document.createElementNS(NS, "rect");
     const level = n ? clamp(Math.ceil(4 * Math.log(n + 1) / Math.log(top + 1)), 1, 4) : 0;
     for (const [k, v] of Object.entries({ x: col * 13, y: 18 + d.getDay() * 13, width: 11, height: 11, class: "c" + level })) r.setAttribute(k, v);
-    const t = document.createElementNS(NS, "title"); t.textContent = `${day(key)}: ${n || "none"}`; r.append(t); svg.append(r);
+    r.dataset.tip = `${n ? plural(n, unit) : `No ${unit}s`} on ${day(key)}`; svg.append(r);
     if (d.getMonth() !== last && d.getDay() === 0 && d.getDate() < 15) {
       last = d.getMonth();
       const m = document.createElementNS(NS, "text"); m.setAttribute("x", col * 13); m.setAttribute("y", 11);
@@ -119,6 +119,21 @@ function writer(id, text, props, onsave) {
   box.value = unsaved.get(id) ?? text; return [box, said];
 }
 
+// Hovering or tapping a day on any commit chart says how many there were.
+function dayTips() {
+  const tip = h("div", { id: "tip", "aria-hidden": "true" }); document.body.append(tip); let on = null;
+  const show = r => {
+    if (on === r) return; on?.classList.remove("on"); on = r; tip.classList.toggle("show", !!r); if (!r) return;
+    r.classList.add("on"); tip.textContent = r.dataset.tip; const b = r.getBoundingClientRect(), w = tip.offsetWidth, up = b.top - tip.offsetHeight - 8;
+    tip.style.transform = `translate(${clamp(b.left + b.width / 2 - w / 2, 8, innerWidth - w - 8)}px,${up < 8 ? b.bottom + 8 : up}px)`;
+  };
+  const cell = e => e.target.closest?.(".cal rect") || null;
+  addEventListener("pointerover", e => { if (e.pointerType !== "touch") show(cell(e)); });
+  addEventListener("pointerdown", e => { if (e.pointerType === "touch") show(cell(e)); });
+  addEventListener("scroll", () => show(null), { capture: true, passive: true }); addEventListener("hashchange", () => show(null));
+  document.documentElement.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") show(null); });
+}
+
 export async function start(theme) {
   let data, me;
   try {
@@ -138,7 +153,7 @@ export async function start(theme) {
   const canvas = h("canvas", { id: "stage", "aria-hidden": "true" });
   const year = h("section", { class: "year" },
     h("h2", {}, `I made ${total.toLocaleString("en-US")} contributions in the last year`),
-    calendar(data.calendar, `Contribution calendar, ${total} contributions from ${day(calDates[0])} to ${day(calDates.at(-1))}`, calDates[0], calDates.at(-1)));
+    calendar(data.calendar, `Contribution calendar, ${total} contributions from ${day(calDates[0])} to ${day(calDates.at(-1))}`, calDates[0], calDates.at(-1), "contribution"));
   const intro = h("main", { id: "intro" },
     h("section", { class: "hello" },
       h("img", { class: "pfp", src: "data/avatar.jpg", width: 400, height: 400, alt: "" }),
@@ -168,7 +183,7 @@ export async function start(theme) {
   addEventListener("pointerdown", e => { if (!key.contains(e.target)) openKey(false); });
   const panel = h("section", { id: "panel", "aria-labelledby": "panel-title" });
   document.body.prepend(canvas, intro, labels, hud, key, panel, list);
-  document.body.style.setProperty("--n", nodes.length);
+  document.body.style.setProperty("--n", nodes.length); dayTips();
 
   // ---------- scene ----------
   let gl = null; const scene = new T.Scene(), camera = new T.PerspectiveCamera(38, 1, .1, 400);
@@ -248,7 +263,7 @@ export async function start(theme) {
       if (was === "repo" && staged()) queued = setTimeout(open, 420); else open();
     } else if (state === "graph") {
       panel.querySelector("iframe")?.remove();
-      const wait = was === "repo" && staged() ? 450 : 0, back = theme.staged ? 2300 : 900;
+      const wait = was === "repo" && staged() ? 250 : 0, back = theme.staged ? 2300 : 900;
       if (was === "repo" && overview) flyTo(overview, back, wait); else frame(was === "intro" ? 3200 : back, wait);
       if (was === "repo") (lastFocus || current)?.tag.focus({ preventScroll: true });
       else if (document.activeElement === document.body || intro.contains(document.activeElement)) hud.focus({ preventScroll: true });
@@ -417,9 +432,9 @@ export async function start(theme) {
     camera.lookAt(cam.target); camera.setViewOffset(W, H, cam.ox * W, cam.oy * H, W, H); camera.updateMatrixWorld();
     if (theme.update?.(ctx, dt, now) === true) ctx.dirty = true;
     gl.render(scene, camera); if (ctx.mix > 0) place(); else labels.style.opacity = 0;
-    // Glide in, then part the commits, then show the text.
-    if (armed && (!fly || fly.t > .86)) ctx.parted = true;
-    if (armed && ctx.parted && (ctx.partK ?? 1) > .54) tell();
+    // The commits part while the camera is still gliding in. The text waits for both.
+    if (armed && (!fly || fly.t > .3)) ctx.parted = true;
+    if (armed && ctx.parted && (ctx.partK ?? 1) > .8 && (!fly || fly.t > .9)) tell();
   }
   addEventListener("resize", size); calm.addEventListener("change", () => { ctx.calm = calm.matches; ctx.dirty = true; });
   document.fonts?.ready.then(() => { [meTag, ...tags].forEach(t => { t.w = 0; }); ctx.dirty = true; });
